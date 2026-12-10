@@ -51,6 +51,9 @@ jobs:
               "ISSUE_TEMPLATE/config.yml",
               "ISSUE_TEMPLATE/bug_report.yml",
               "ISSUE_TEMPLATE/feature_request.yml",
+              "PULL_REQUEST_TEMPLATE.md",
+              ".github/CODEOWNERS",
+              ".github/dependabot.yml",
           ]
           for rel in required_files:
               p = root / rel
