@@ -1,0 +1,52 @@
+name: Auto-Assign Issue
+
+on:
+  issues:
+    types: [opened]
+  workflow_call:
+    inputs:
+      assignees:
+        description: Comma-separated GitHub usernames to assign when an issue is unassigned
+        required: false
+        type: string
+        default: adpaolucci
+
+permissions:
+  issues: write
+
+jobs:
+  assign:
+    name: Auto-Assign Unassigned Issue
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Assign issue if unassigned
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        env:
+          ASSIGNEES: ${{ inputs.assignees || 'adpaolucci' }}
+        with:
+          script: |
+            const issue = context.payload.issue;
+            if (!issue) {
+              core.info('No issue payload found; skipping.');
+              return;
+            }
+            if (Array.isArray(issue.assignees) && issue.assignees.length > 0) {
+              core.info(`Issue #${issue.number} already has assignees; leaving unchanged.`);
+              return;
+            }
+            const assignees = (process.env.ASSIGNEES || '')
+              .split(',')
+              .map((s) => s.trim())
+              .filter(Boolean);
+            if (assignees.length === 0) {
+              core.info('No assignees configured; skipping.');
+              return;
+            }
+            await github.rest.issues.addAssignees({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: issue.number,
+              assignees,
+            });
+            core.info(`Assigned issue #${issue.number} to ${assignees.join(', ')}.`);

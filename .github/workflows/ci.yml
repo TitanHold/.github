@@ -1,0 +1,110 @@
+name: Org Config CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate Org Config & Templates
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+
+      - name: Install PyYAML
+        run: python3 -m pip install --no-cache-dir pyyaml
+
+      - name: Validate community health files, YAML, JSON, and action SHA pins
+        run: |
+          python3 - <<'PY'
+          import json
+          import pathlib
+          import re
+          import yaml
+
+          root = pathlib.Path(".").resolve()
+
+          required_files = [
+              "CODE_OF_CONDUCT.md",
+              "CONTRIBUTING.md",
+              "SECURITY.md",
+              "profile/README.md",
+              "ISSUE_TEMPLATE/config.yml",
+              "ISSUE_TEMPLATE/bug_report.yml",
+              "ISSUE_TEMPLATE/feature_request.yml",
+          ]
+          for rel in required_files:
+              p = root / rel
+              assert p.is_file(), f"Missing required file: {rel}"
+              assert p.stat().st_size > 0, f"Empty required file: {rel}"
+
+          for path in root.rglob("*"):
+              if ".git" in path.parts or not path.is_file():
+                  continue
+              if path.suffix.lower() in {".yml", ".yaml", ".json", ".md", ".svg"}:
+                  raw = path.read_bytes()
+                  assert not raw.startswith(b"\xef\xbb\xbf"), f"UTF-8 BOM detected in {path}"
+
+          for path in list(root.rglob("*.yml")) + list(root.rglob("*.yaml")):
+              if ".git" in path.parts:
+                  continue
+              data = yaml.safe_load(path.read_text(encoding="utf-8"))
+              assert data is not None, f"Empty YAML document: {path}"
+
+          issue_dir = root / "ISSUE_TEMPLATE"
+          for path in issue_dir.glob("*.yml"):
+              if path.name == "config.yml":
+                  continue
+              data = yaml.safe_load(path.read_text(encoding="utf-8"))
+              assignees = data.get("assignees") if isinstance(data, dict) else None
+              assert isinstance(assignees, list) and len(assignees) > 0, (
+                  f"Issue template {path} must define non-empty assignees"
+              )
+
+          wt_dir = root / "workflow-templates"
+          props_files = sorted(wt_dir.glob("*.properties.json"))
+          assert len(props_files) > 0, "Expected at least one workflow template"
+          for pfile in props_files:
+              meta = json.loads(pfile.read_text(encoding="utf-8"))
+              assert isinstance(meta.get("name"), str) and meta["name"].strip(), f"Missing name in {pfile}"
+              assert isinstance(meta.get("description"), str) and meta["description"].strip(), f"Missing description in {pfile}"
+              slug = pfile.name[: -len(".properties.json")]
+              yml_path = wt_dir / f"{slug}.yml"
+              assert yml_path.is_file(), f"Missing workflow template YAML {yml_path}"
+              icon = meta.get("iconName")
+              if icon and not icon.startswith("octicon "):
+                  svg_path = wt_dir / f"{icon}.svg"
+                  assert svg_path.is_file(), f"Missing icon SVG {svg_path}"
+
+          uses_re = re.compile(r"^\s*-?\s*uses:\s*([^\s#]+)", re.MULTILINE)
+          sha_re = re.compile(r"@([0-9a-f]{40})$")
+          workflow_files = list((root / ".github" / "workflows").glob("*.yml")) + list(wt_dir.glob("*.yml"))
+          for wf in workflow_files:
+              text = wf.read_text(encoding="utf-8")
+              for match in uses_re.finditer(text):
+                  ref = match.group(1).strip("'\"")
+                  if ref.startswith("TitanHold/.github/"):
+                      continue
+                  assert sha_re.search(ref), f"Action reference in {wf} must be pinned to a 40-char SHA: {ref}"
+
+          print("All TitanHold/.github checks passed.")
+          PY

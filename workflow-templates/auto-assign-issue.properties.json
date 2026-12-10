@@ -1,0 +1,8 @@
+{
+  "name": "TitanHold Issue Auto-Assign",
+  "description": "Automatically assigns newly opened unassigned issues to @adpaolucci.",
+  "iconName": "titanhold",
+  "categories": [
+    "Automation"
+  ]
+}

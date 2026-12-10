@@ -1,0 +1,12 @@
+{
+  "name": "TitanHold Rust CI",
+  "description": "Format, Clippy, and workspace test workflow for TitanHold Rust projects.",
+  "iconName": "titanhold",
+  "categories": [
+    "Rust",
+    "Continuous integration"
+  ],
+  "filePatterns": [
+    "Cargo\\.toml$"
+  ]
+}

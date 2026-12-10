@@ -1,0 +1,11 @@
+{
+  "name": "TitanHold Static Site CI",
+  "description": "Static site verification workflow for TitanHold Cloudflare Pages sites.",
+  "iconName": "titanhold",
+  "categories": [
+    "Continuous integration"
+  ],
+  "filePatterns": [
+    "index\\.html$"
+  ]
+}

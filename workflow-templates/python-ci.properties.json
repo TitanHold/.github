@@ -1,0 +1,13 @@
+{
+  "name": "TitanHold Python CI",
+  "description": "Stdlib unittest CI workflow for TitanHold Python projects.",
+  "iconName": "titanhold",
+  "categories": [
+    "Python",
+    "Continuous integration"
+  ],
+  "filePatterns": [
+    "pyproject\\.toml$",
+    "requirements\\.txt$"
+  ]
+}

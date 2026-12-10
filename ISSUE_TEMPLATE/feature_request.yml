@@ -2,6 +2,7 @@ name: Feature Request
 description: Suggest an enhancement or new capability
 title: "[Feature]: "
 labels: ["enhancement"]
+assignees: ["adpaolucci"]
 body:
   - type: textarea
     id: summary
