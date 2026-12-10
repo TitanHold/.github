@@ -1,6 +1,23 @@
-# TitanHold
+<p align="center">
+  <a href="https://titanhold.ca"><img src="assets/mark.svg" width="88" height="88" alt="TitanHold"></a>
+</p>
 
-Open-source systems security, pure-Rust administration and forensics tooling, hardened OS infrastructure, and edge security — maintained at **[titanhold.ca](https://titanhold.ca)**.
+<h1 align="center">TitanHold</h1>
+
+<p align="center">
+  <strong>Security tooling you can read, run offline, and verify.</strong><br>
+  Open-source, pure-Rust systems software for people who have to trust their tools.
+</p>
+
+<p align="center">
+  <a href="https://titanhold.ca">titanhold.ca</a> &middot;
+  <a href="https://github.com/TitanHold/.github/blob/main/SECURITY.md">Security policy</a> &middot;
+  <a href="mailto:security@titanhold.ca">security@titanhold.ca</a>
+</p>
+
+| Memory-safe by default | Offline &amp; private | Verifiable end to end | Honest about status |
+| --- | --- | --- | --- |
+| Core tooling in Rust; untrusted-input parsers forbid `unsafe`. | Single-machine tools, no accounts, zero telemetry. | Verified boot, reproducible builds, Ed25519 + ML-DSA-87 signed releases, SHA-256 Git. | Every project states plainly whether it's production-ready. |
 
 ---
 
