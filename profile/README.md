@@ -19,13 +19,17 @@
 | --- | --- | --- | --- |
 | Core tooling in Rust; untrusted-input parsers forbid `unsafe`. | Single-machine tools, no accounts, zero telemetry. | Verified boot, reproducible builds, Ed25519 + ML-DSA-87 signed releases, SHA-256 Git. | Every project states plainly whether it's production-ready. |
 
+> [!WARNING]
+> **All TitanHold projects are in Alpha.** Every repository in this organization is under active development and is not yet ready for production or public use. APIs, interfaces, and formats may change without notice. Beta builds are planned for **Q1 2027**.
+
 ---
 
 ## Open-Source Projects
 
 ### GUAP — Generalized Utility & Administration Platform
-> **Status: Active Development — Not Ready for Public Use.**  
-> GUAP suites are under active development and verification; interfaces, CLI flags, and packaging are subject to change prior to public release.
+> [!WARNING]
+> **Status: Alpha — Active Development, Not Ready for Public Use.**  
+> GUAP suites are under active development and verification; interfaces, CLI flags, and packaging are subject to change prior to public release. Beta builds are planned for Q1 2027.
 
 A pure-Rust, single-machine offline administration, diagnostics, and digital forensics ecosystem (`Apache-2.0`):
 
