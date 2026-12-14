@@ -17,7 +17,7 @@
 
 | Memory-safe by default | Offline &amp; private | Verifiable end to end | Honest about status |
 | --- | --- | --- | --- |
-| Core tooling in Rust; untrusted-input parsers forbid `unsafe`. | Single-machine tools, no accounts, zero telemetry. | Verified boot, reproducible builds, Ed25519 + ML-DSA-87 signed releases, SHA-256 Git. | Every project states plainly whether it's production-ready. |
+| Core tooling in Rust; untrusted-input parsers forbid `unsafe`. | Single-machine tools, no accounts, zero telemetry. | Verified boot, pinned-manifest builds, Ed25519 + ML-DSA-87 signed releases, SHA-256 Git. | Every project states plainly whether it's production-ready. |
 
 > [!WARNING]
 > **All TitanHold projects are in Alpha.** Every repository in this organization is under active development and is not yet ready for production or public use. APIs, interfaces, and formats may change without notice. Beta builds are planned for **Q1 2027**.
