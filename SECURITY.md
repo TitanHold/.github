@@ -12,6 +12,8 @@ Please **do not** report security vulnerabilities through public GitHub issues, 
    - Clear description of the issue and potential impact
    - Minimal steps or proof-of-concept to reproduce
    - Any suggested remediation or patches
+3. **Direct Messaging:**  
+   Message **+1 (437) 332-1211** via **Telegram ([TitanHoldCA](https://t.me/TitanHoldCA))** or **Signal**.
 
 ## Scope & Response Expectations
 
