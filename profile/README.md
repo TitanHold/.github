@@ -35,7 +35,7 @@
 A pure-Rust, single-machine offline administration, diagnostics, and digital forensics ecosystem (`Apache-2.0`):
 
 - **[`guap`](https://github.com/TitanHold/guap)** — Flagship offline AI & IT administration appliance federating the 10 GUAP domain suites with deterministic runbooks, policy-gated MCP routing, human approval cards, and dual Win32/Iced consoles.
-- **[`guap-kit`](https://github.com/TitanHold/guap-kit)** — Shared Rust foundation crates (`guap-table`, `guap-export`, `guap-mcp`, `guap-gui-win32`, `guap-gui-iced`).
+- **[`guap-kit`](https://github.com/TitanHold/guap-kit)** — Shared 6-crate Rust foundation (`guap-table`, `guap-export`, `guap-mcp`, `guap-gui-win32`, `guap-gui-iced`, `guap-volume`).
 - **[`guap-e2e`](https://github.com/TitanHold/guap-e2e)** — Unified cross-workspace E2E verification harness, synthetic fixtures, and compliance scanner.
 - **Domain Suites (`*2rust`):**
   - [`robocopy2rust`](https://github.com/TitanHold/robocopy2rust) — Robocopy job orchestrator, live runner, and offline auditor.
@@ -50,13 +50,13 @@ A pure-Rust, single-machine offline administration, diagnostics, and digital for
 - **Python Companion (`MIT`):**
   - [`mail2mail`](https://github.com/TitanHold/mail2mail) — Universal offline mailbox converter and MCP server.
 
-### Hardened OS & Release Infrastructure
-- **[`TitaniumOS`](https://github.com/TitanHold/TitaniumOS)** — Security-hardened, de-Googled ChromiumOS fork for `amd64-generic` (`MIT`).
-- **[`Offutt`](https://github.com/TitanHold/Offutt)** — Zero-telemetry, pure-Rust Omaha v3 update server and air-gapped cryptographic release signing CLI (`MIT`).
+### Hardened OS & Release Infrastructure *(Alpha)*
+- **[`TitaniumOS`](https://github.com/TitanHold/TitaniumOS)** ([titaniumos.org](https://titaniumos.org)) — Security-hardened, de-Googled ChromiumOS fork for `amd64-generic` (`MIT`, Alpha).
+- **[`Offutt`](https://github.com/TitanHold/Offutt)** ([offutt.ca](https://offutt.ca)) — Zero-telemetry, pure-Rust Omaha v3 update server and air-gapped post-quantum cryptographic release signing CLI (`MIT`, Alpha).
 
-### Edge Security & Reference Tooling
-- **[`cloudflare-edge-hardening`](https://github.com/TitanHold/cloudflare-edge-hardening)** — Cloudflare Free-plan security and performance hardening toolkit, 5-rule WAF stack, and ASN-deduplicated `<10k` IP threat list generator (`MIT`).
-- **[`file-corpus`](https://github.com/TitanHold/file-corpus)** — Example files and formats across diverse file types for parser testing and validation (`MIT`).
+### Edge Security & Reference Tooling *(Alpha)*
+- **[`cloudflare-edge-hardening`](https://github.com/TitanHold/cloudflare-edge-hardening)** ([Wiki](https://github.com/TitanHold/cloudflare-edge-hardening/wiki)) — Cloudflare Free-plan security and performance hardening toolkit, 5-rule WAF stack, and ASN-deduplicated `<10k` IP threat list generator (`MIT`, Alpha).
+- **[`file-corpus`](https://github.com/TitanHold/file-corpus)** ([Wiki](https://github.com/TitanHold/file-corpus/wiki)) — Clean-room synthetic test corpus and edge fixtures across 10 file domains for parser testing and validation (`MIT`, Alpha).
 
 ---
 
