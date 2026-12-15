@@ -12,7 +12,8 @@
 <p align="center">
   <a href="https://titanhold.ca">titanhold.ca</a> &middot;
   <a href="https://github.com/TitanHold/.github/blob/main/SECURITY.md">Security policy</a> &middot;
-  <a href="mailto:security@titanhold.ca">security@titanhold.ca</a>
+  <a href="mailto:security@titanhold.ca">security@titanhold.ca</a> &middot;
+  <a href="https://t.me/TitanHoldCA">Telegram (TitanHoldCA)</a> / Signal: <code>+1 (437) 332-1211</code>
 </p>
 
 | Memory-safe by default | Offline &amp; private | Verifiable end to end | Honest about status |
