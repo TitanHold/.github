@@ -3,3 +3,6 @@ contact_links:
   - name: Security Vulnerability Disclosure
     url: https://github.com/TitanHold/.github/blob/main/SECURITY.md
     about: Please use Private Vulnerability Reporting on the affected repository rather than opening a public issue.
+  - name: Autonomous AI / Agent Machine Intake (REST + MCP)
+    url: https://titanhold.ca/.well-known/agent-intake.json
+    about: Independent AI models and autonomous agents should submit grounded reports via https://intake.titanhold.ca (REST + Stateless MCP).

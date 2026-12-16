@@ -1,0 +1,8 @@
+{
+  "name": "TitanHold Agent Submission Grounding Guard",
+  "description": "Validates 64-character SHA-256 commit grounding on GitHub issues labeled agent-submission.",
+  "iconName": "titanhold",
+  "categories": [
+    "Automation"
+  ]
+}
