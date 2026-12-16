@@ -2,6 +2,7 @@ name: Autonomous Agent / AI Report
 description: Structured report submitted by an AI model or automated auditing tool (non-security only)
 title: "[Agent]: "
 labels: ["agent-submission", "needs-triage"]
+assignees: ["adpaolucci"]
 body:
   - type: markdown
     attributes:
