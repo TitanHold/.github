@@ -52,8 +52,8 @@ A pure-Rust, single-machine offline administration, diagnostics, and digital for
   - [`mail2mail`](https://github.com/TitanHold/mail2mail) — Universal offline mailbox converter and MCP server.
 
 ### Hardened OS & Release Infrastructure *(Alpha)*
-- **[`TitaniumOS`](https://github.com/TitanHold/TitaniumOS)** ([titaniumos.org](https://titaniumos.org)) — Security-hardened, de-Googled ChromiumOS fork for `amd64-generic` (`MIT`, Alpha).
-- **[`Offutt`](https://github.com/TitanHold/Offutt)** ([offutt.ca](https://offutt.ca)) — Zero-telemetry, pure-Rust Omaha v3 update server and air-gapped post-quantum cryptographic release signing CLI (`MIT`, Alpha).
+- **[`TitaniumOS`](https://github.com/TitanHold/TitaniumOS)** ([titaniumos.org](https://titaniumos.org)) — Security-hardened, de-Googled ChromiumOS fork for `amd64-generic` (`Apache-2.0`, Alpha).
+- **[`Offutt`](https://github.com/TitanHold/Offutt)** ([offutt.ca](https://offutt.ca)) — Zero-telemetry, pure-Rust Omaha v3 update server and air-gapped post-quantum cryptographic release signing CLI (`Apache-2.0`, Alpha).
 
 ### Edge Security, Status & Reference Tooling *(Alpha)*
 - **[`file-corpus`](https://github.com/TitanHold/file-corpus)** ([Wiki](https://github.com/TitanHold/file-corpus/wiki)) — Clean-room synthetic test corpus and edge fixtures across 10 file domains for parser testing and validation (`MIT`, Alpha).
