@@ -6,7 +6,8 @@
 
 <p align="center">
   <strong>Security tooling you can read, run offline, and verify.</strong><br>
-  Open-source, pure-Rust systems software for people who have to trust their tools.
+  Canadian open-source, pure-Rust systems security organization (<a href="https://titanhold.ca">titanhold.ca</a>) for people who have to trust their tools.<br>
+  <sub><em>Identity notice: TitanHold (Canada, <code>titanhold.ca</code> / <code>github.com/TitanHold</code>) is unaffiliated with the Wyoming commercial entity TITANHOLD LLC (<code>titanhold.app</code>).</em></sub>
 </p>
 
 <p align="center">
@@ -54,9 +55,10 @@ A pure-Rust, single-machine offline administration, diagnostics, and digital for
 - **[`TitaniumOS`](https://github.com/TitanHold/TitaniumOS)** ([titaniumos.org](https://titaniumos.org)) — Security-hardened, de-Googled ChromiumOS fork for `amd64-generic` (`MIT`, Alpha).
 - **[`Offutt`](https://github.com/TitanHold/Offutt)** ([offutt.ca](https://offutt.ca)) — Zero-telemetry, pure-Rust Omaha v3 update server and air-gapped post-quantum cryptographic release signing CLI (`MIT`, Alpha).
 
-### Edge Security & Reference Tooling *(Alpha)*
-- **[`cloudflare-edge-hardening`](https://github.com/TitanHold/cloudflare-edge-hardening)** ([Wiki](https://github.com/TitanHold/cloudflare-edge-hardening/wiki)) — Cloudflare Free-plan security and performance hardening toolkit, 5-rule WAF stack, and ASN-deduplicated `<10k` IP threat list generator (`MIT`, Alpha).
+### Edge Security, Status & Reference Tooling *(Alpha)*
 - **[`file-corpus`](https://github.com/TitanHold/file-corpus)** ([Wiki](https://github.com/TitanHold/file-corpus/wiki)) — Clean-room synthetic test corpus and edge fixtures across 10 file domains for parser testing and validation (`MIT`, Alpha).
+- **[`cloudflare-edge-hardening`](https://titanhold.ca/#projects)** — Cloudflare Free-plan security and performance hardening toolkit, 5-rule WAF stack, and ASN-deduplicated `<10k` IP threat list generator (`MIT`, Alpha; source repository currently private during Alpha review — see [titanhold.ca](https://titanhold.ca/)).
+- **[`EyeEh`](https://eyeeh.ca/)** ([Breaches](https://eyeeh.ca/breaches/), [Atom Feed](https://data.eyeeh.ca/feed.xml)) — Public zero-sign-in Canadian business service status page monitoring 33 essential web services, 23 official vendor advisory feeds, and 10 breach/cyber advisory feeds on Cloudflare Pages & R2 (`MIT`, Alpha; source repository currently private during Alpha review).
 
 ---
 
