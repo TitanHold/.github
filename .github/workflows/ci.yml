@@ -31,7 +31,13 @@ jobs:
           python-version: "3.12"
 
       - name: Install PyYAML
-        run: python3 -m pip install --no-cache-dir pyyaml
+        run: |
+          python3 -m pip install --no-cache-dir --require-hashes -r /dev/stdin <<'REQ'
+          PyYAML==6.0.5 \
+              --hash=sha256:16aa9de7f6e3f71936a4bd131b00fe968a35c5964ae7a2af6395c69686860426 \
+              --hash=sha256:aabd838ca752102019b47c6306198daae637831f1baa181ffbeb6d4f14ac612d \
+              --hash=sha256:0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4
+          REQ
 
       - name: Validate community health files, YAML, JSON, and action SHA pins
         run: |
@@ -99,15 +105,21 @@ jobs:
                   assert svg_path.is_file(), f"Missing icon SVG {svg_path}"
 
           uses_re = re.compile(r"^\s*-?\s*uses:\s*([^\s#]+)", re.MULTILINE)
-          sha_re = re.compile(r"@([0-9a-f]{40})$")
+          sha1_re = re.compile(r"@([0-9a-f]{40})$")
+          sha256_re = re.compile(r"@([0-9a-f]{64})$")
           workflow_files = list((root / ".github" / "workflows").glob("*.yml")) + list(wt_dir.glob("*.yml"))
           for wf in workflow_files:
               text = wf.read_text(encoding="utf-8")
               for match in uses_re.finditer(text):
                   ref = match.group(1).strip("'\"")
                   if ref.startswith("TitanHold/.github/"):
-                      continue
-                  assert sha_re.search(ref), f"Action reference in {wf} must be pinned to a 40-char SHA: {ref}"
+                      assert sha256_re.search(ref), (
+                          f"TitanHold/.github workflow ref in {wf} must be pinned to a 64-char SHA-256: {ref}"
+                      )
+                  else:
+                      assert sha1_re.search(ref), (
+                          f"Action reference in {wf} must be pinned to a 40-char SHA: {ref}"
+                      )
 
           print("All TitanHold/.github checks passed.")
           PY
