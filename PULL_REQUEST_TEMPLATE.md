@@ -25,4 +25,4 @@
 
 - [ ] No secrets, credentials, proprietary corpora, or unverified binary blobs added
 - [ ] Changes were developed on a fresh Git SHA-256 clone (`git --version` >= 2.41)
-- [ ] Any new GitHub Actions references are pinned to a full 40-character commit SHA
+- [ ] Any new GitHub Actions references are pinned to a full 40-character commit SHA (or 64-character SHA-256 for reusable `TitanHold/.github` workflows)

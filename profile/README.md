@@ -57,6 +57,9 @@ A pure-Rust, single-machine offline administration, diagnostics, and digital for
 
 ### Edge Security, Status & Intake *(Alpha)*
 - **[`EyeEh`](https://github.com/TitanHold/EyeEh)** ([eyeeh.ca](https://eyeeh.ca/), [Wiki](https://github.com/TitanHold/EyeEh/wiki), [Breaches](https://eyeeh.ca/breaches/), [Network](https://eyeeh.ca/network/), [Knowledge](https://eyeeh.ca/knowledge/), [Atom Feed](https://data.eyeeh.ca/feed.xml)) — Public zero-sign-in Canadian business service status platform monitoring 33 essential web services, 10 Canadian sector editions, 40 Canadian ISP ASNs, 7 regulated-industry playbooks, 23 vendor advisory feeds, and 10 breach/cyber feeds on pure-static Cloudflare Pages & R2 (`Apache-2.0`, Alpha · Live).
+- **[`EyeEh-Android`](https://github.com/TitanHold/EyeEh-Android)** ([eyeeh.ca](https://eyeeh.ca/)) — Independent Android companion app for EyeEh (`ca.eyeeh.app`): Canadian business service status, ISP BGP/`.ca` DNSSEC telemetry, advisories, and native on-device diagnostic probes (`Apache-2.0`, Alpha).
+- **[`EyeEh-deep`](https://github.com/TitanHold/EyeEh-deep)** ([deep.eyeeh.ca](https://deep.eyeeh.ca/)) — Open, multi-dimensional public repository for Canadian open content (`Apache-2.0`, Alpha · Live).
+- **[`EyeEh-GovData`](https://github.com/TitanHold/EyeEh-GovData)** ([govdata.eyeeh.ca](https://govdata.eyeeh.ca/)) — Open Canadian government data explorer and SHA-256-verified mirror (`Apache-2.0`, Alpha · Live).
 - **[`agent-intake`](https://github.com/TitanHold/agent-intake)** ([intake.titanhold.ca](https://intake.titanhold.ca), [Discovery](https://titanhold.ca/.well-known/agent-intake.json)) — Zero-cost Cloudflare Worker and stateless Streamable HTTP MCP intake for machine-verifiable AI/agent bug, security, and improvement reports across public TitanHold repositories (`Apache-2.0`, Alpha · Live).
 - **[`cloudflare-edge-hardening`](https://github.com/TitanHold/cloudflare-edge-hardening)** ([Wiki](https://github.com/TitanHold/cloudflare-edge-hardening/wiki)) — Zero-dependency Python toolkit hardening Cloudflare Free-plan zones and static Pages sites with a 5-rule WAF stack and ASN-deduplicated `<10k` IP threat list generator (`MIT`, Alpha).
 - **[`file-corpus`](https://github.com/TitanHold/file-corpus)** ([Wiki](https://github.com/TitanHold/file-corpus/wiki)) — Clean-room synthetic test corpus and edge fixtures across 10 file domains for parser testing and validation (`MIT`, Alpha).
@@ -66,6 +69,7 @@ A pure-Rust, single-machine offline administration, diagnostics, and digital for
 - **[`titanhold-synology`](https://github.com/TitanHold/titanhold-synology)** — Zero-dependency Synology NAS (DSM 7.x) Python WebAPI toolkit, 2-tool MCP server, BusyBox `ash` scripts, blueprints, and Antigravity plugin (`MIT`, Alpha).
 - **[`titanhold-unifi`](https://github.com/TitanHold/titanhold-unifi)** — Ubiquiti UniFi Site Manager API, Cloud Connector, local Integration APIs, SSH/CLI diagnostics, knowledge base, and Antigravity plugin (`MIT`, Alpha).
 - **[`titanhold-level`](https://github.com/TitanHold/titanhold-level)** — Level.io RMM PowerShell 5.1/7+ scripts, REST API v2 module, declarative blueprints, knowledge base, and Antigravity plugin (`MIT`, Alpha).
+- **[`cohere-tools`](https://github.com/TitanHold/cohere-tools)** — Trial-safe Cohere v2 MCP server and Antigravity plugin: local BM25 corpus indexing, Rerank, SHA-256 cached Embed v4 hybrid search, grounded Command A chat, and monthly call guards (`MIT`, Alpha).
 
 ### Public Websites *(`MIT`, Pure-Static Cloudflare Pages)*
 - [`TitanHold.ca`](https://github.com/TitanHold/TitanHold.ca) ([titanhold.ca](https://titanhold.ca/)) &middot; [`guap.ca`](https://github.com/TitanHold/guap.ca) ([guap.ca](https://guap.ca/)) &middot; [`TitaniumOS.org`](https://github.com/TitanHold/TitaniumOS.org) ([titaniumos.org](https://titaniumos.org/)) &middot; [`Offutt.ca`](https://github.com/TitanHold/Offutt.ca) ([offutt.ca](https://offutt.ca/))
@@ -74,4 +78,4 @@ A pure-Rust, single-machine offline administration, diagnostics, and digital for
 
 ## Git SHA-256 Repositories
 
-All public `TitanHold` repositories use Git's **SHA-256 object format** (`hash_algorithm: sha256`, 64-character object IDs). Ensure your local Git client is **Git 2.41 or newer** when cloning or contributing.
+All 33 public `TitanHold` repositories use Git's **SHA-256 object format** (`hash_algorithm: sha256`, 64-character object IDs). Ensure your local Git client is **Git 2.41 or newer** when cloning or contributing.
