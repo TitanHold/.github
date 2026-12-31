@@ -1,8 +1,42 @@
 # TitanHold Organization Language & CI Standards
 
-This handbook defines the cross-repository code quality, static analysis, supply-chain security, and CI baseline across all **12 active technology families** in the `TitanHold` GitHub organization, plus GitHub Actions workflow hardening.
+This handbook defines the cross-repository code quality, static analysis, supply-chain security, **post-quantum cryptographic (PQC) baseline**, and CI baseline across all **12 active technology families** in the `TitanHold` GitHub organization, plus GitHub Actions workflow hardening.
 
 All repositories use **Git SHA-256 object format** (`git --version` >= 2.41), **BOM-free UTF-8**, and **Unix LF (`\n`)** line endings.
+
+---
+
+## Cryptographic Baseline (Dec 30, 2026 USG/NIST PQC & `>= P-384`)
+
+Aligned with the **Dec 30, 2026 USG Follow-Up Joint Statement on Post-Quantum Cryptography** (NSA Article 4687735, ODNI/ONCD/NSA/CISA/NIST) and **NIST Dec 2026 Cryptographic Algorithm Transitions**:
+
+### Transition Schedule & Algorithm Classification
+
+| Tier | Algorithms & Curves | Policy & Cutoff |
+|---|---|---|
+| **Prioritized Post-Quantum (PQC)** | **FIPS 203 `ML-KEM`** (TLS 1.3 hybrid `X25519MLKEM768` `0x11ec` / `SecP384r1MLKEM1024` `0x11ed`; OpenSSH `mlkem768x25519-sha256`), **FIPS 204 `ML-DSA`** (`ML-DSA-87` Category 5 / `ML-DSA-65`), **FIPS 205 `SLH-DSA`** (stateless hash-based signatures) | Required target for key establishment, OTA/catalog/envelope signing, and identity tokens; prefer hybrid PQC + `>= P-384` or pure `ML-DSA-87`. |
+| **Acceptable Classical Interim Bridges** | `ECDSA` / `ECDH` on **`P-384`** (`secp384r1`, `ES384`) and **`P-521`** (`secp521r1`, `ES512`); **`RSA-3072` / `RSA-4096`+** (`RS384`; TitanHold firmware/OTA minimum **`RSA-4096`**) | Permitted as interim classical bridges and hybrid companions **through Dec 31, 2028**. |
+| **Deprecated Immediately** | `< 384`-bit curves: `ECDH P-256` (`secp256r1`), `ECDSA P-256` (`ES256`), `Ed25519` (`EdDSA`), standalone classical `X25519` (without `ML-KEM`) | **Disallowed for new use after Dec 31, 2027.** Legacy verification only when explicitly opt-in or required for backward-compatible verification of existing artifacts. |
+
+### Per-Language & Protocol Implementation Rules
+
+- **Rust (`fips203`, `fips204`, `p384`, `ring`, `rustls`):**
+  - Keep `#![forbid(unsafe_code)]` and Miri Tree Borrows compatibility by using pure-Rust PQC crates (`fips203 >= 0.5.0`, `fips204 >= 0.5.1`, `p384 >= 0.14.0`, and `ring` for `P-384` where already present). Avoid non-pure-Rust C/assembly wrappers (such as `rustls-post-quantum` pulling in `aws-lc-sys`).
+  - Under strict Miri isolation (`MIRIFLAGS="-Zmiri-tree-borrows"` without `-Zmiri-disable-isolation`), test `ML-KEM` / `ML-DSA` share encoding and roundtrips deterministically via `keygen_from_seed` / `encaps_from_seed`, gating `OsRng` or C/asm FFI tests with `#[cfg_attr(miri, ignore = "...")]`.
+  - Pin `rustls >= 0.23.46` (patching `GHSA-w44r-93j7-qv28` ServerHello KX downgrade), restrict outbound TLS 1.3 `CryptoProvider.kx_groups` to `[X25519MLKEM768, SECP384R1]` (omitting standalone `X25519` and `SECP256R1`), and restrict cipher suites to TLS 1.3.
+  - Default OIDC / JWS verifiers to `ES384` (`P-384` + `SHA-384`) and `ML-DSA-87`, rejecting `EdDSA`, `ES256`, `RS256`, `HS256`, and `alg: "none"` unless legacy verification is explicitly opted in.
+  - For OTA, catalog, and enterprise envelope signing, support CNSA-aligned hybrid (`HybridP384MlDsa87`: `ECDSA P-384 + ML-DSA-87`) and post-2027 pure PQC (`PureMlDsa87`: `ML-DSA-87` only), keeping `HybridEd25519MlDsa87` strictly for backward-compatible verification.
+- **TypeScript / JavaScript (WebCrypto & Edge):**
+  - Prefer `ES384` (`ECDSA P-384` + `SHA-384`) and `RS384` (`RSASSA-PKCS1-v1_5` + `SHA-384`) over `RS256`; reject `P-256` / `ES256` JWKs by default.
+  - Bind imported JWKs strictly to `jwk.alg` when specified (or infer `ES384` for `EC P-384` and allow `RS384`/`RS256` only on `RSA` keys) and verify exact `header.alg` compatibility to prevent algorithm confusion.
+- **Go:**
+  - Verify `ES384` (`P-384` + `SHA-384`) and `ES512` (`P-521` + `SHA-512`) JWS tokens (`EdDSA`/`ES256` legacy verification only or strict `>= P-384` mode).
+  - Prioritize WebAuthn `pubKeyCredParams` COSE algorithms `ES384` (`-35`) and `ES512` (`-36`) ahead of `ES256` (`-7`) and `EdDSA` (`-8`).
+- **Kotlin / Android & DNSSEC Telemetry:**
+  - Classify DNSKEY / RRSIG algorithms per the Dec 30, 2026 baseline: treat `Alg 14` (`ECDSAP384SHA384`) and `Alg 16` (`ED448`) as P-384 interim / PQC-ready, while flagging `Alg 13` (`ECDSAP256SHA256`) and `Alg 15` (`ED25519`) as pre-2028 transition posture.
+- **Shell & OpenSSH:**
+  - Configure `KexAlgorithms` to prioritize `mlkem768x25519-sha256,sntrup761x25519-sha512,ecdh-sha2-nistp521,ecdh-sha2-nistp384`, probing `sshd -Q kex` on OpenSSH `< 9.9` hosts so `sshd -t` never fails on unsupported algorithm names (falling back to `sntrup761x25519-sha512@openssh.com,ecdh-sha2-nistp521,ecdh-sha2-nistp384`), and drop standalone `curve25519-sha256` and `ecdh-sha2-nistp256`.
+  - Generate operator SSH keys with `ssh-keygen -t ecdsa -b 521` (`ecdsa-sha2-nistp521` / `ecdsa-sha2-nistp384`) instead of `ed25519`, while preserving `*-cert-v01@openssh.com` and `CASignatureAlgorithms` where certificate authorities require them.
 
 ---
 
