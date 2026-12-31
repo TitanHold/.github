@@ -33,5 +33,35 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
+      - name: Syntax check (py_compile)
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          import py_compile
+
+          skip = {".git", ".venv", "__pycache__", "node_modules"}
+          for path in sorted(pathlib.Path(".").rglob("*.py")):
+              if any(part in skip for part in path.parts):
+                  continue
+              py_compile.compile(str(path), doraise=True)
+          PY
+
       - name: Run unit tests
         run: python3 -m unittest discover -s tests -v
+
+  zizmor:
+    name: GitHub Actions Security Audit (zizmor)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Audit workflows with zizmor
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          advanced-security: false
+          annotations: true
+          online-audits: false
