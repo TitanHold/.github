@@ -18,7 +18,7 @@
 
 | Memory-safe by default | Offline &amp; private | Verifiable end to end | Honest about status |
 | --- | --- | --- | --- |
-| Core tooling in Rust; untrusted-input parsers forbid `unsafe`. | Single-machine tools, no accounts, zero telemetry. | Verified boot, pinned-manifest builds, Ed25519 + ML-DSA-87 signed releases, SHA-256 Git. | Every project states plainly whether it's production-ready. |
+| Core tooling in Rust; untrusted-input parsers forbid `unsafe`. | Single-machine tools, no accounts, zero telemetry. | Verified boot, pinned-manifest builds, P-384 + ML-DSA-87 post-quantum signed releases, SHA-256 Git. | Every project states plainly whether it's production-ready. |
 
 > [!WARNING]
 > **All TitanHold projects are in Alpha.** Every repository in this organization is under active development and is not yet ready for production or public use. APIs, interfaces, and formats may change without notice. Beta builds are planned for **Q1 2027**.
@@ -34,8 +34,8 @@
 
 A pure-Rust, single-machine offline administration, diagnostics, and digital forensics ecosystem (`Apache-2.0`):
 
-- **[`guap`](https://github.com/TitanHold/guap)** — Flagship offline AI & IT administration appliance federating the 10 GUAP domain suites with deterministic runbooks, policy-gated MCP routing, human approval cards, and dual Win32/Iced consoles.
-- **[`guap-kit`](https://github.com/TitanHold/guap-kit)** — Shared 6-crate Rust foundation (`guap-table`, `guap-export`, `guap-mcp`, `guap-gui-win32`, `guap-gui-iced`, `guap-volume`).
+- **[`guap`](https://github.com/TitanHold/guap)** — Flagship offline AI & IT administration appliance federating the 10 GUAP domain suites with deterministic runbooks, policy-gated MCP routing, human approval cards, and a cross-platform Iced 0.14 (`tiny-skia` CPU software-rendered) desktop console.
+- **[`guap-kit`](https://github.com/TitanHold/guap-kit)** — Shared 5-crate Rust foundation (`guap-table`, `guap-export`, `guap-mcp`, `guap-gui-iced`, `guap-volume`).
 - **[`guap-e2e`](https://github.com/TitanHold/guap-e2e)** — Unified cross-workspace E2E verification harness, synthetic fixtures, and compliance scanner.
 - **[`guap-code`](https://github.com/TitanHold/guap-code)** — Open-weight Rust-first code-analysis model training pipeline emitting GGUF models for the containable local GUAP stack.
 - **Domain Suites (`*2rust`):**
@@ -66,6 +66,17 @@ A pure-Rust, single-machine offline administration, diagnostics, and digital for
 
 ### Public Websites *(`MIT`, Pure-Static Cloudflare Pages)*
 - [`TitanHold.ca`](https://github.com/TitanHold/TitanHold.ca) ([titanhold.ca](https://titanhold.ca/)) &middot; [`guap.ca`](https://github.com/TitanHold/guap.ca) ([guap.ca](https://guap.ca/)) &middot; [`TitaniumOS.org`](https://github.com/TitanHold/TitaniumOS.org) ([titaniumos.org](https://titaniumos.org/)) &middot; [`Offutt.ca`](https://github.com/TitanHold/Offutt.ca) ([offutt.ca](https://offutt.ca/))
+
+---
+
+## Engineering & Security Hardening Standards
+
+Our cross-project security, cryptographic, static-analysis, and CI/CD standards are published openly for reuse across projects and organizations:
+
+- **[Cross-Project Hardening Playbook](https://github.com/TitanHold/.github/blob/main/docs/HARDENING_PLAYBOOK.md)** — PQC (`ML-KEM`/`ML-DSA`/`SLH-DSA` & `>= P-384`), formal Rust verification (`google/anneal`, `Kani`, `Miri`, `cargo-vet`), safe local desktop UIs (`iced 0.14` + `tiny-skia`), repository governance & release immutability, and self-hosted CI portability.
+- **[12-Language & CI Standards Handbook](https://github.com/TitanHold/.github/blob/main/docs/LANGUAGE_STANDARDS.md)** — Per-language linting, typing, supply-chain, sanitizer, and `zizmor`-audited GitHub Actions rules.
+- **[SHA-Pinned Workflow Templates](https://github.com/TitanHold/.github/tree/main/workflow-templates)** — Reusable `permissions: contents: read` Rust, Python, and static-site CI blueprints.
+- **[GUAP Rust Hardening Standards](https://github.com/TitanHold/guap-kit/blob/main/docs/RUST_HARDENING_STANDARDS.md)** — `#![forbid(unsafe_code)]`, OS-leaf FFI isolation, `zerocopy`, and deep verification configuration.
 
 ---
 

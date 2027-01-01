@@ -2,7 +2,7 @@
 
 Thank you for your interest in contributing to TitanHold open-source projects.
 
-Before opening a pull request, review our organization-wide standards in **[`docs/LANGUAGE_STANDARDS.md`](docs/LANGUAGE_STANDARDS.md)**.
+Before opening a pull request, review our organization-wide standards in **[`docs/LANGUAGE_STANDARDS.md`](docs/LANGUAGE_STANDARDS.md)** and our cross-project security architecture reference in **[`docs/HARDENING_PLAYBOOK.md`](docs/HARDENING_PLAYBOOK.md)**.
 
 ## Prerequisites: Git SHA-256 Repositories
 
