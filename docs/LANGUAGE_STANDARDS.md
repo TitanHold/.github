@@ -1,6 +1,6 @@
 # TitanHold Organization Language & CI Standards
 
-This handbook defines the cross-repository code quality, static analysis, supply-chain security, **post-quantum cryptographic (PQC) baseline**, and CI baseline across all **12 active technology families** in the `TitanHold` GitHub organization, plus GitHub Actions workflow hardening.
+This handbook defines the cross-repository code quality, static analysis, supply-chain security, **post-quantum cryptographic (PQC) baseline**, and CI baseline across all **12 active technology families** in the `TitanHold` GitHub organization, plus GitHub Actions workflow hardening. For a shareable cross-project/cross-organization overview covering PQC, formal verification, safe local desktop UIs, repository governance, and sovereign CI portability, see **[`docs/HARDENING_PLAYBOOK.md`](HARDENING_PLAYBOOK.md)**.
 
 All repositories use **Git SHA-256 object format** (`git --version` >= 2.41), **BOM-free UTF-8**, and **Unix LF (`\n`)** line endings.
 
@@ -50,10 +50,12 @@ Aligned with the **Dec 30, 2026 USG Follow-Up Joint Statement on Post-Quantum Cr
   - `cargo fmt --all -- --check`
   - `cargo clippy --locked --workspace --all-targets -- -D warnings`
   - `cargo nextest run --locked --workspace` (or `cargo test --locked --workspace`)
-- **Supply-chain & deep verification:**
+- **Supply-chain, wire parsing, desktop UI & deep verification:**
+  - Use `google/zerocopy` (`FromBytes`, `IntoBytes`, `KnownLayout`, `Immutable`) backed by `proptest` instead of raw pointer casts or `transmute` for binary/wire header parsing.
+  - Standardize cross-platform local desktop GUIs on `#![forbid(unsafe_code)]` **`iced 0.14`** with `default-features = false` and `tiny-skia` CPU software rasterization (zero `wgpu`/GPU driver DLLs, zero WebView2/Chromium runtimes, zero raw Win32 `HWND` FFI).
   - `cargo deny --locked check` (`deny.toml`: advisories, bans, licenses, sources).
   - `cargo vet check --locked` (`supply-chain/`) on standalone security-critical workspaces.
-  - Property testing (`proptest`), Miri (`MIRIFLAGS="-Zmiri-tree-borrows -Zmiri-disable-isolation"`), Kani bounded model checking (`v1.1` for `Cargo.lock` v4), and scheduled `cargo-mutants` where configured.
+  - Property testing (`proptest`), Miri (`MIRIFLAGS="-Zmiri-tree-borrows -Zmiri-disable-isolation"`), Kani bounded model checking (`v1.1` for `Cargo.lock` v4), `google/anneal` (`v0.2.0-alpha.19`) Lean 4 MIR proofs (`UnitTheorem` Profile v1 pure-scalar kernels), and scheduled `cargo-mutants` where configured.
 
 ## 2. Python
 
